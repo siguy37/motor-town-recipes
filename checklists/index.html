@@ -101,7 +101,7 @@ main{padding-block:14px 60px}
 <button class="btn" type="submit" id="pinBtn"></button><div class="bad" id="pinBad" aria-live="polite"></div></form></main>
 <main class="wrap" id="pickView" hidden><div class="pick"><p id="pickP" class="hint"></p><button class="btn" id="goOpen" type="button"></button><button class="btn" id="goClose" type="button"></button></div></main>
 <main class="wrap" id="listView" hidden><div class="cl" id="cl"></div></main>
-<p class="hint ver-note" style="text-align:center;margin:0 0 20px">Updated Dec 16, 2026 · 12:55 pm</p>
+<p class="hint ver-note" style="text-align:center;margin:0 0 20px">Updated Dec 16, 2026 · 1:00 pm</p>
 <main class="wrap" id="doneView" hidden><div class="done"><div class="big" aria-hidden="true">✓</div><h2 id="doneH"></h2><p id="doneP"></p><button class="btn" id="doneBack" type="button"></button></div></main>
 <style>
 :root{--fd:"Archivo Black",system-ui,sans-serif;--fb:"Archivo",system-ui,sans-serif;--red:#c8102e;--bg:light-dark(#f6efe0,#13110f);--card:light-dark(#fffdf8,#1d1a17);--field:light-dark(#fffdf8,#100e0d);--line:light-dark(#d9cfbd,#3a342d)}
@@ -155,13 +155,13 @@ const T={
   name:"Your name",nameP:"First and last name",of:"of",done:"done",notes:"Notes – anything not done, out of stock or broken",
   submit:"Submit checklist",left:"{n} left to check",needName:"Type your name first.",sending:"Sending…",netErr:"Couldn't send. Check your Wi-Fi and tap Submit again – your checks are saved.",
   thanks:"Checklist submitted",thanksP:"Thanks, {n}! Your manager has it.",back:"Back to checklists",home:"← Checklists",tap:"Tap each task as you finish it. You can't submit until every box is checked.",
-  closeWarn:"DO NOT turn off the OPEN sign – it turns off automatically. DO NOT turn off any menu screens – they stay on."},
+  closeWarn:"DO NOT turn off the OPEN sign – it turns off automatically. DO NOT turn off any menu screens – they stay on. DO NOT put chairs up on the tables."},
  es:{other:"English",lockH:"Escribe el PIN de la tienda",lockP:"El mismo PIN del recetario. Pregunta a tu gerente si no lo sabes.",open:"Abrir lista",bad:"PIN incorrecto",wrongStore:"Este código es de {s}. Escribe el PIN de {s}.",
   store:"Tienda",change:"Cambiar tienda",pickP:"Escoge tu lista:",opening:"Apertura",closing:"Cierre",openingT:"Lista de apertura",closingT:"Lista de cierre",
   name:"Tu nombre",nameP:"Nombre y apellido",of:"de",done:"hechas",notes:"Notas – lo que no se hizo, lo que falta o está roto",
   submit:"Enviar lista",left:"Faltan {n} por marcar",needName:"Escribe tu nombre primero.",sending:"Enviando…",netErr:"No se pudo enviar. Revisa el Wi-Fi y toca Enviar otra vez – tus marcas están guardadas.",
   thanks:"Lista enviada",thanksP:"¡Gracias, {n}! Tu gerente ya la tiene.",back:"Volver a las listas",home:"← Listas",tap:"Toca cada tarea al terminarla. No puedes enviar hasta marcar todas.",
-  closeWarn:"NO apagues el letrero de ABIERTO – se apaga solo. NO apagues ninguna pantalla de menú – se quedan encendidas."}
+  closeWarn:"NO apagues el letrero de ABIERTO – se apaga solo. NO apagues ninguna pantalla de menú – se quedan encendidas. NO subas las sillas a las mesas."}
 };
 const t=(k,v)=>{let s=T[lang][k];if(v)for(const x in v)s=s.split("{"+x+"}").join(v[x]);return s};
 const params=new URLSearchParams(location.search);
@@ -219,7 +219,7 @@ function drawList(){
       if(it["sub_en"]){const all=subsDone(it);h+=`<div class="grp" data-g="${it.k}" aria-checked="${all}"><div class="gh"><span class="box">${all?"✓":""}</span><span class="tx">${esc(it[lang])}</span></div>`;
         it["sub_"+lang].forEach((x,n)=>{const k=it.k+"__"+n,on=checks.has(k);h+=`<button type="button" class="item subi" role="checkbox" aria-checked="${on}" data-k="${k}"><span class="box">${on?"✓":""}</span><span class="tx">${esc(x)}</span></button>`});
         h+=`</div>`;continue}
-      const on=checks.has(it.k);h+=`<button type="button" class="item" role="checkbox" aria-checked="${on}" data-k="${it.k}"><span class="box">${on?"✓":""}</span><span class="tx">${esc(it[lang])}</span></button>`}
+      const on=checks.has(it.k);h+=`<button type="button" class="item" role="checkbox" aria-checked="${on}" data-k="${it.k}"><span class="box">${on?"✓":""}</span><span class="tx">${it.b?"<strong>"+esc(it[lang])+"</strong>":esc(it[lang])}</span></button>`}
   }
   h+=`<div class="field"><label for="notes">${esc(t("notes"))}</label><textarea id="notes">${esc(store.get(skey()+"_notes")||"")}</textarea></div>`;
   h+=`<div class="submitrow"><button class="btn" id="sub" type="button">${esc(t("submit"))}</button><div class="err" id="err" aria-live="polite"></div></div>`;
