@@ -117,7 +117,7 @@ main{padding-block:14px 60px}
 <p class="hint" id="lockP">Ask your manager for the PIN.</p>
 <input id="pinIn" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-labelledby="lockH">
 <button class="btn" type="submit" id="pinBtn">Open recipes</button><div class="bad" id="pinBad" aria-live="polite"></div></form></main>
-<main class="wrap" id="listView" hidden><div id="list"></div><p class="foot" id="srcTxt"></p></main>
+<main class="wrap" id="listView" hidden><a href="plating/" id="platL" style="display:inline-block;margin-top:10px;font-weight:700;font-size:15px;color:var(--ink)"></a><div id="list"></div><p class="foot" id="srcTxt"></p></main>
 <main class="wrap" id="recipeView" hidden><div class="rv" id="rv"></div></main>
 
 <style>
@@ -252,7 +252,7 @@ function setLang(l){
   lang=l;store.set("lang",l);document.documentElement.lang=l;
   $("langBtn").textContent=t("other");$("q").placeholder=t("find");$("q").setAttribute("aria-label",t("find"));
   $("chips").setAttribute("aria-label",lang==="en"?"Categories":"Categorías");
-  $("srcTxt").textContent=t("src")+CFG.src[lang];
+  $("srcTxt").textContent=t("src")+CFG.src[lang];$("platL").textContent=lang==="es"?"¿Armando un platillo? Abre la guía de emplatado":"Building a plate? Open the plating guide";
   renderList();if(cur)renderRecipe();
 }
 function matches(r){
